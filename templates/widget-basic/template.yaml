@@ -1,0 +1,82 @@
+name: widget-basic
+display_name: "Basic Homescreen Widget"
+description: "A configurable homescreen widget displaying text and images"
+version: "1.0.0"
+category: personalization
+min_android_api: 24
+target_android_api: 34
+
+variables:
+  APP_NAME:
+    type: string
+    description: "Display name of the application"
+    default: "My Widget"
+    required: true
+  
+  PACKAGE_NAME:
+    type: string
+    description: "Android package name"
+    default: "com.trendweaver.widget"
+    required: true
+  
+  PRIMARY_COLOR:
+    type: color
+    description: "Primary theme color"
+    default: "#6200EE"
+    required: true
+  
+  PRIMARY_COLOR_DARK:
+    type: color
+    description: "Dark variant of primary color"
+    default: "#3700B3"
+    required: true
+  
+  ACCENT_COLOR:
+    type: color
+    description: "Accent/secondary color"
+    default: "#03DAC5"
+    required: true
+  
+  WIDGET_TITLE:
+    type: string
+    description: "Default widget title text"
+    default: "Hello Widget"
+    required: true
+  
+  WIDGET_SUBTITLE:
+    type: string
+    description: "Default widget subtitle text"
+    default: "Tap to configure"
+    required: false
+  
+  WIDGET_BACKGROUND_COLOR:
+    type: color
+    description: "Widget background color"
+    default: "#FFFFFF"
+    required: true
+  
+  WIDGET_TEXT_COLOR:
+    type: color
+    description: "Widget text color"
+    default: "#212121"
+    required: true
+
+assets:
+  - type: drawable
+    name: widget_icon
+    description: "Widget icon shown in widget picker"
+    required: true
+  
+  - type: drawable
+    name: ic_launcher
+    description: "App launcher icon"
+    required: true
+
+outputs:
+  - apk
+  - aab
+
+build_commands:
+  debug: "./gradlew assembleDebug"
+  release: "./gradlew assembleRelease"
+  bundle: "./gradlew bundleRelease"

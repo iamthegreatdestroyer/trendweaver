@@ -1,0 +1,82 @@
+name: quiz-trivia
+display_name: "Trivia Quiz Game"
+description: "A trivia quiz game with questions loaded from JSON"
+version: "1.0.0"
+category: games
+min_android_api: 24
+target_android_api: 34
+
+variables:
+  APP_NAME:
+    type: string
+    description: "Display name of the application"
+    default: "Trivia Quiz"
+    required: true
+  
+  PACKAGE_NAME:
+    type: string
+    description: "Android package name"
+    default: "com.trendweaver.quiz"
+    required: true
+  
+  PRIMARY_COLOR:
+    type: color
+    description: "Primary theme color"
+    default: "#6200EE"
+    required: true
+  
+  PRIMARY_COLOR_DARK:
+    type: color
+    description: "Dark variant of primary color"
+    default: "#3700B3"
+    required: true
+  
+  ACCENT_COLOR:
+    type: color
+    description: "Accent/secondary color"
+    default: "#03DAC5"
+    required: true
+  
+  CORRECT_COLOR:
+    type: color
+    description: "Color for correct answers"
+    default: "#4CAF50"
+    required: true
+  
+  WRONG_COLOR:
+    type: color
+    description: "Color for wrong answers"
+    default: "#F44336"
+    required: true
+  
+  QUIZ_TITLE:
+    type: string
+    description: "Title shown on quiz screen"
+    default: "Test Your Knowledge!"
+    required: true
+  
+  QUESTIONS_FILE:
+    type: string
+    description: "JSON file name containing questions"
+    default: "questions.json"
+    required: true
+
+assets:
+  - type: raw
+    name: questions.json
+    description: "JSON file with quiz questions"
+    required: true
+  
+  - type: drawable
+    name: ic_launcher
+    description: "App launcher icon"
+    required: true
+
+outputs:
+  - apk
+  - aab
+
+build_commands:
+  debug: "./gradlew assembleDebug"
+  release: "./gradlew assembleRelease"
+  bundle: "./gradlew bundleRelease"

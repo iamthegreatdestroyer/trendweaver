@@ -1,0 +1,70 @@
+name: static-wallpaper
+display_name: "Static Wallpaper App"
+description: "A live wallpaper app that displays a static image as the device wallpaper"
+version: "1.0.0"
+category: personalization
+min_android_api: 24
+target_android_api: 34
+
+variables:
+  APP_NAME:
+    type: string
+    description: "Display name of the application"
+    default: "My Wallpaper"
+    required: true
+  
+  PACKAGE_NAME:
+    type: string
+    description: "Android package name (e.g., com.example.mywallpaper)"
+    default: "com.trendweaver.wallpaper"
+    required: true
+  
+  PRIMARY_COLOR:
+    type: color
+    description: "Primary theme color in hex format"
+    default: "#6200EE"
+    required: true
+  
+  PRIMARY_COLOR_DARK:
+    type: color
+    description: "Dark variant of primary color"
+    default: "#3700B3"
+    required: true
+  
+  ACCENT_COLOR:
+    type: color
+    description: "Accent/secondary color"
+    default: "#03DAC5"
+    required: true
+  
+  WALLPAPER_IMAGE:
+    type: drawable
+    description: "Main wallpaper image resource"
+    default: "wallpaper_default"
+    required: true
+  
+  WALLPAPER_DESCRIPTION:
+    type: string
+    description: "Description shown in wallpaper picker"
+    default: "A beautiful static wallpaper"
+    required: false
+
+assets:
+  - type: drawable
+    name: wallpaper_default
+    description: "Default wallpaper image (recommended: 1080x1920 or higher)"
+    required: true
+  
+  - type: drawable
+    name: ic_launcher
+    description: "App launcher icon"
+    required: true
+
+outputs:
+  - apk
+  - aab
+
+build_commands:
+  debug: "./gradlew assembleDebug"
+  release: "./gradlew assembleRelease"
+  bundle: "./gradlew bundleRelease"

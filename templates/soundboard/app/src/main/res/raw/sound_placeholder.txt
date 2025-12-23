@@ -1,0 +1,4 @@
+# Placeholder audio files
+# Replace these with actual audio files (mp3, wav, or ogg)
+# Files should be named: sound_1.mp3, sound_2.mp3, etc.
+# Place audio files in app/src/main/res/raw/

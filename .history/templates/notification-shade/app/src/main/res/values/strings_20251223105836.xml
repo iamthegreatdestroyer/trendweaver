@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">TrendWeaver Notifications</string>
+    <string name="notification_channel">Trend Notifications</string>
+    <string name="trend_detected">Trend Detected</string>
+    <string name="explore">Explore</string>
+    <string name="loading">Loading trends...</string>
+</resources>

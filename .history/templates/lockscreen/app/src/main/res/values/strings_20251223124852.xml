@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">{{APP_NAME}}</string>
+    <string name="app_description">{{LOCKSCREEN_DESCRIPTION}}</string>
+    <string name="enable_lockscreen">Enable Lock Screen</string>
+    <string name="settings">Settings</string>
+    <string name="show_clock">Show Clock</string>
+    <string name="show_notifications">Show Notifications</string>
+    <string name="lock_delay">Lock Delay (seconds)</string>
+    <string name="custom_message">Custom Message</string>
+    <string name="swipe_to_unlock">Swipe up to unlock</string>
+</resources>

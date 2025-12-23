@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="primary">{{PRIMARY_COLOR}}</color>
+    <color name="primary_dark">{{PRIMARY_COLOR_DARK}}</color>
+    <color name="accent">{{ACCENT_COLOR}}</color>
+    
+    <color name="background">#FFFFFF</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="text_primary">#212121</color>
+    <color name="text_secondary">#757575</color>
+    
+    <color name="widget_background">{{WIDGET_BACKGROUND_COLOR}}</color>
+    <color name="widget_text">{{WIDGET_TEXT_COLOR}}</color>
+</resources>

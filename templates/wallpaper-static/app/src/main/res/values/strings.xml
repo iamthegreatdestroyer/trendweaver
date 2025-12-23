@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">{{APP_NAME}}</string>
+    <string name="app_description">{{WALLPAPER_DESCRIPTION}}</string>
+    <string name="set_wallpaper">Set as Wallpaper</string>
+    <string name="wallpaper_preview">Wallpaper Preview</string>
+    <string name="wallpaper_settings">Wallpaper Settings</string>
+    <string name="wallpaper_error">Unable to open wallpaper settings. Please set the wallpaper from your device settings.</string>
+    <string name="settings_placeholder">Additional wallpaper settings can be configured here.</string>
+</resources>

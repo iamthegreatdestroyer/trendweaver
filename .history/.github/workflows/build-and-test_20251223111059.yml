@@ -1,0 +1,205 @@
+name: Build & Test with Model Caching
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+  workflow_dispatch:
+
+env:
+  CACHE_DIR: ~/.trendweaver/models
+  LOG_DIR: ~/.trendweaver/logs
+
+jobs:
+  build-and-test:
+    runs-on: ${{ matrix.os }}
+    
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        node-version: [18.x, 20.x]
+        python-version: ['3.11', '3.12']
+      fail-fast: false
+
+    name: Test on ${{ matrix.os }} (Node ${{ matrix.node-version }}, Python ${{ matrix.python-version }})
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js ${{ matrix.node-version }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+          cache: 'npm'
+
+      - name: Setup Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v4
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: 'pip'
+
+      - name: Create model cache directories
+        shell: bash
+        run: |
+          mkdir -p "${{ env.CACHE_DIR }}/sentence-transformers"
+          mkdir -p "${{ env.LOG_DIR }}"
+          echo "Cache directory: ${{ env.CACHE_DIR }}"
+          ls -la ~/.trendweaver/
+
+      - name: Cache ML models
+        id: model-cache
+        uses: actions/cache@v3
+        with:
+          path: |
+            ~/.trendweaver/models/
+            ~/.trendweaver/logs/
+          key: trendweaver-models-${{ runner.os }}-${{ hashFiles('scripts/download_models.py') }}
+          restore-keys: |
+            trendweaver-models-${{ runner.os }}-
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          npm install
+
+      - name: Download ML models
+        shell: bash
+        run: |
+          echo "Downloading ML models (cache hit: ${{ steps.model-cache.outputs.cache-hit }})"
+          if [ "${{ steps.model-cache.outputs.cache-hit }}" != "true" ]; then
+            python scripts/download_models.py --verbose
+          else
+            echo "✓ Using cached models"
+          fi
+
+      - name: Verify models
+        shell: bash
+        run: |
+          python scripts/verify_models.py --json
+          echo "✓ All models verified"
+
+      - name: Upload verification results
+        if: always()
+        uses: actions/upload-artifact@v3
+        with:
+          name: model-verification-${{ matrix.os }}-py${{ matrix.python-version }}
+          path: |
+            ~/.trendweaver/logs/verify_results.json
+            ~/.trendweaver/logs/download_results.json
+
+      - name: Run tests
+        run: npm run test
+
+      - name: Build TypeScript
+        run: npm run build:main
+
+      - name: Build renderer
+        run: npm run build:renderer
+
+      - name: Type check
+        run: npm run typecheck
+
+      - name: Lint code
+        run: npm run lint
+
+      - name: Upload logs
+        if: failure()
+        uses: actions/upload-artifact@v3
+        with:
+          name: logs-${{ matrix.os }}-py${{ matrix.python-version }}
+          path: ~/.trendweaver/logs/
+
+  release-build:
+    runs-on: ${{ matrix.os }}
+    
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        include:
+          - os: ubuntu-latest
+            artifact: trendweaver-*.AppImage
+          - os: windows-latest
+            artifact: trendweaver-*.exe
+          - os: macos-latest
+            artifact: trendweaver-*.dmg
+
+    name: Release Build on ${{ matrix.os }}
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20.x
+          cache: 'npm'
+
+      - name: Setup Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+
+      - name: Create and cache model directories
+        shell: bash
+        run: |
+          mkdir -p "${{ env.CACHE_DIR }}/sentence-transformers"
+          mkdir -p "${{ env.LOG_DIR }}"
+
+      - name: Restore model cache
+        uses: actions/cache@v3
+        with:
+          path: ~/.trendweaver/models/
+          key: trendweaver-models-${{ runner.os }}
+          fail-on-cache-miss: true
+
+      - name: Verify models before release
+        shell: bash
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          python scripts/verify_models.py || exit 1
+
+      - name: Install dependencies
+        run: |
+          npm ci
+          pip install -r requirements.txt
+
+      - name: Build application
+        run: npm run build
+
+      - name: Package application
+        run: npm run package
+
+      - name: Upload release artifact
+        uses: actions/upload-artifact@v3
+        with:
+          name: release-${{ matrix.os }}
+          path: dist/electron/**/${{ matrix.artifact }}
+          retention-days: 30
+
+  cache-cleanup:
+    runs-on: ubuntu-latest
+    if: github.event_name == 'schedule'  # Weekly cleanup
+    
+    steps:
+      - name: Delete old caches
+        run: |
+          gh extension install actions/gh-actions-cache
+          
+          REPO=${{ github.repository }}
+          BRANCH=refs/head/main
+          
+          # Delete all cache entries except the most recent
+          echo "Cleaning up old model caches..."
+          gh actions-cache delete-all --repo $REPO --branch $BRANCH --confirm
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

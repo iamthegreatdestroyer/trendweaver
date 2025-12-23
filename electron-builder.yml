@@ -1,0 +1,85 @@
+appId: com.trendweaver.desktop
+productName: TrendWeaver
+copyright: Copyright © 2025 TrendWeaver
+
+directories:
+  output: dist/release
+  buildResources: build
+
+files:
+  - dist/**/*
+  - templates/**/*
+  - models/**/*
+  - "!**/*.map"
+  - "!**/*.ts"
+
+extraResources:
+  - from: models/
+    to: models/
+    filter:
+      - "**/*"
+  - from: templates/
+    to: templates/
+    filter:
+      - "**/*"
+  - from: src/prediction/
+    to: prediction/
+    filter:
+      - "**/*.py"
+      - "**/*.json"
+      - "**/*.yaml"
+  - from: requirements.txt
+    to: requirements.txt
+
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+  icon: build/icon.ico
+  artifactName: TrendWeaver-${version}-win-${arch}.${ext}
+
+nsis:
+  oneClick: false
+  perMachine: true
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+
+mac:
+  target:
+    - target: dmg
+      arch:
+        - x64
+        - arm64
+  icon: build/icon.icns
+  category: public.app-category.developer-tools
+  artifactName: TrendWeaver-${version}-mac-${arch}.${ext}
+  hardenedRuntime: true
+  gatekeeperAssess: false
+  entitlements: build/entitlements.mac.plist
+  entitlementsInherit: build/entitlements.mac.plist
+
+linux:
+  target:
+    - target: AppImage
+      arch:
+        - x64
+    - target: deb
+      arch:
+        - x64
+  icon: build/icons
+  category: Development
+  artifactName: TrendWeaver-${version}-linux-${arch}.${ext}
+  maintainer: trendweaver@example.com
+  vendor: TrendWeaver
+  synopsis: Generative App Factory with Predictive Intelligence
+  description: >
+    TrendWeaver identifies emerging trend intersections and automatically
+    generates production-ready Android applications.
+
+publish:
+  provider: github
+  owner: iamthegreatdestroyer
+  repo: trendweaver
+  releaseType: release

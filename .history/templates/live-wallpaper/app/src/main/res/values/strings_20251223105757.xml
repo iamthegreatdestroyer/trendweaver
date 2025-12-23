@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">TrendWeaver Live Wallpaper</string>
+    <string name="wallpaper_name">Doppelgänger Trends Live</string>
+    <string name="wallpaper_description">Animated live wallpaper displaying real-time doppelgänger trends</string>
+    <string name="author">TrendWeaver</string>
+    <string name="settings">Wallpaper Settings</string>
+</resources>

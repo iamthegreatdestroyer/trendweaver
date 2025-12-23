@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">{{APP_NAME}}</string>
+    <string name="quiz_title">{{QUIZ_TITLE}}</string>
+    <string name="quiz_subtitle">Challenge yourself with our trivia questions!</string>
+    <string name="start_quiz">Start Quiz</string>
+    <string name="question_count">%d Questions</string>
+    <string name="question_number">Question %d/%d</string>
+    <string name="next_question">Next Question</string>
+    <string name="quiz_complete">Quiz Complete!</string>
+    <string name="score_result">%d/%d</string>
+    <string name="score_percentage">%d%%</string>
+    <string name="result_excellent">Excellent! You\'re a genius!</string>
+    <string name="result_good">Great job! Well done!</string>
+    <string name="result_okay">Good effort! Keep learning!</string>
+    <string name="result_try_again">Keep practicing!</string>
+    <string name="try_again">Play Again</string>
+    <string name="back_home">Back to Home</string>
+</resources>

@@ -1,0 +1,46 @@
+{
+  "sounds": [
+    {
+      "id": 1,
+      "name": "Airhorn",
+      "soundFile": "sound_1",
+      "color": "#FF5722",
+      "icon": "horn"
+    },
+    {
+      "id": 2,
+      "name": "Applause",
+      "soundFile": "sound_2",
+      "color": "#E91E63",
+      "icon": "clap"
+    },
+    {
+      "id": 3,
+      "name": "Drum Roll",
+      "soundFile": "sound_3",
+      "color": "#9C27B0",
+      "icon": "drum"
+    },
+    {
+      "id": 4,
+      "name": "Buzzer",
+      "soundFile": "sound_4",
+      "color": "#673AB7",
+      "icon": "buzzer"
+    },
+    {
+      "id": 5,
+      "name": "Bell",
+      "soundFile": "sound_5",
+      "color": "#3F51B5",
+      "icon": "bell"
+    },
+    {
+      "id": 6,
+      "name": "Whistle",
+      "soundFile": "sound_6",
+      "color": "#2196F3",
+      "icon": "whistle"
+    }
+  ]
+}

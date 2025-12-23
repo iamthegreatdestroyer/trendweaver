@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="primary">#1f2937</color>
+    <color name="dark">#0a0e27</color>
+    <color name="accent">#00d4ff</color>
+    <color name="background">#111827</color>
+    <color name="surface">#1f2937</color>
+    <color name="text_primary">#ffffff</color>
+    <color name="text_secondary">#d1d5db</color>
+    <color name="score_high">#4ade80</color>
+    <color name="score_medium">#60a5fa</color>
+    <color name="score_low">#fbbf24</color>
+    <color name="score_critical">#ef4444</color>
+</resources>

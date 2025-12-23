@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">{{APP_NAME}}</string>
+    <string name="app_description">{{WALLPAPER_DESCRIPTION}}</string>
+    <string name="set_wallpaper">Set as Wallpaper</string>
+    <string name="wallpaper_preview">Wallpaper Preview</string>
+    <string name="wallpaper_settings">Wallpaper Settings</string>
+    <string name="wallpaper_error">Unable to open wallpaper settings. Please set the wallpaper from your device settings.</string>
+    <string name="wallpaper_set_success">Wallpaper set successfully!</string>
+    <string name="animation_speed">Animation Speed</string>
+    <string name="touch_effects">Touch Effects</string>
+    <string name="enable_touch_response">Enable touch response</string>
+    <string name="slow">Slow</string>
+    <string name="fast">Fast</string>
+</resources>

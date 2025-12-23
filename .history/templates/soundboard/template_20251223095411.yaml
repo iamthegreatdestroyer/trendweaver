@@ -1,0 +1,81 @@
+name: soundboard
+display_name: "Soundboard App"
+description: "A sound effects board with customizable sounds"
+version: "1.0.0"
+category: entertainment
+min_android_api: 24
+target_android_api: 34
+
+variables:
+  APP_NAME:
+    type: string
+    description: "Display name of the application"
+    default: "Soundboard"
+    required: true
+  
+  PACKAGE_NAME:
+    type: string
+    description: "Android package name"
+    default: "com.trendweaver.soundboard"
+    required: true
+  
+  PRIMARY_COLOR:
+    type: color
+    description: "Primary theme color"
+    default: "#FF5722"
+    required: true
+  
+  PRIMARY_COLOR_DARK:
+    type: color
+    description: "Dark variant of primary color"
+    default: "#E64A19"
+    required: true
+  
+  ACCENT_COLOR:
+    type: color
+    description: "Accent/secondary color"
+    default: "#00BCD4"
+    required: true
+  
+  BOARD_TITLE:
+    type: string
+    description: "Title shown on soundboard screen"
+    default: "Soundboard"
+    required: true
+  
+  BUTTON_STYLE:
+    type: string
+    description: "Button style: rounded, square, or circle"
+    default: "rounded"
+    required: false
+  
+  GRID_COLUMNS:
+    type: integer
+    description: "Number of columns in the sound grid"
+    default: 3
+    required: true
+
+assets:
+  - type: raw
+    name: sounds.json
+    description: "JSON file defining sound buttons"
+    required: true
+  
+  - type: raw
+    name: sound_files
+    description: "Audio files (mp3, wav, ogg)"
+    required: true
+  
+  - type: drawable
+    name: ic_launcher
+    description: "App launcher icon"
+    required: true
+
+outputs:
+  - apk
+  - aab
+
+build_commands:
+  debug: "./gradlew assembleDebug"
+  release: "./gradlew assembleRelease"
+  bundle: "./gradlew bundleRelease"

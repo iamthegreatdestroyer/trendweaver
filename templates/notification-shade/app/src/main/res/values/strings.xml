@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">TrendWeaver Notifications</string>
+    <string name="notification_channel">Trend Notifications</string>
+    <string name="trend_detected">Trend Detected</string>
+    <string name="explore">Explore</string>
+    <string name="loading">Loading trends...</string>
+    <string name="settings_title">Settings</string>
+    <string name="home">Home</string>
+    <string name="notification_description">Notification service for TrendWeaver doppelgänger detection</string>
+    <string name="explore_doppelganger">Explore Doppelgänger</string>
+</resources>

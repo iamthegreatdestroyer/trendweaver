@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="96dp"
+    android:height="96dp"
+    android:viewportWidth="96"
+    android:viewportHeight="96">
+    <!-- Trophy icon -->
+    <path
+        android:fillColor="#FFD700"
+        android:pathData="M72,16H64V12a4,4 0,0 0,-4 -4H36a4,4 0,0 0,-4 4v4H24a8,8 0,0 0,-8 8V36a16,16 0,0 0,16 16h1.46A24,24 0,0 0,44 60.69V72H36a8,8 0,0 0,-8 8v4a4,4 0,0 0,4 4H64a4,4 0,0 0,4 -4V80a8,8 0,0 0,-8 -8H52V60.69A24,24 0,0 0,62.54 52H64a16,16 0,0 0,16 -16V24A8,8 0,0 0,72 16ZM24,44a8,8 0,0 1,-8 -8V24h8V44ZM80,36a8,8 0,0 1,-8 8V24h8Z" />
+</vector>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">{{APP_NAME}}</string>
+    <string name="default_widget_title">{{WIDGET_TITLE}}</string>
+    <string name="default_widget_subtitle">{{WIDGET_SUBTITLE}}</string>
+    <string name="widget_instructions">Long press on your home screen and select Widgets. Find \"{{APP_NAME}}\" and drag it to your desired location.</string>
+    <string name="widget_preview_label">Widget Preview</string>
+    <string name="configure_widget">Configure Widget</string>
+    <string name="hint_title">Title</string>
+    <string name="hint_subtitle">Subtitle</string>
+    <string name="save_widget">Add Widget</string>
+</resources>

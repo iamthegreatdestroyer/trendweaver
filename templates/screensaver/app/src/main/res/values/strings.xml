@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">TrendWeaver Screensaver</string>
+    <string name="screensaver_name">Doppelgänger Screensaver</string>
+    <string name="screensaver_description">Android Dream Service displaying doppelgänger trends with elegant typography</string>
+    <string name="settings">Screensaver Settings</string>
+    <string name="settings_title">Settings</string>
+    <string name="home">Home</string>
+</resources>

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <application>
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:label="@string/app_name">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Notification Service -->
+        <service
+            android:name=".notification.TrendNotificationService"
+            android:enabled="true"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.trendweaver.notification.UPDATE_NOTIFICATION" />
+            </intent-filter>
+        </service>
+
+        <!-- Foreground Service for continuous updates -->
+        <service
+            android:name=".notification.TrendWeaverForegroundService"
+            android:enabled="true"
+            android:exported="false"
+            android:foregroundServiceType="dataSync" />
+
+        <!-- Broadcast receiver for updates -->
+        <receiver
+            android:name=".notification.NotificationUpdateReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.trendweaver.notification.TREND_UPDATE" />
+            </intent-filter>
+        </receiver>
+    </application>
+
+</manifest>

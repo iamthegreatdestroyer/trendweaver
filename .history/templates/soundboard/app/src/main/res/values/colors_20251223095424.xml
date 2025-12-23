@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="primary">{{PRIMARY_COLOR}}</color>
+    <color name="primary_dark">{{PRIMARY_COLOR_DARK}}</color>
+    <color name="accent">{{ACCENT_COLOR}}</color>
+    
+    <color name="background">#1A1A1A</color>
+    <color name="surface">#2D2D2D</color>
+    <color name="text_primary">#FFFFFF</color>
+    <color name="text_secondary">#B3B3B3</color>
+</resources>

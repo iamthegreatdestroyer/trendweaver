@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">TrendWeaver Widget</string>
+    <string name="widget_name">Doppelgänger Trends</string>
+    <string name="widget_title">Trending Now</string>
+    <string name="loading">Loading trends...</string>
+    <string name="refresh">Refresh</string>
+    <string name="error_loading">Error loading trends</string>
+    <string name="widget_description">TrendWeaver Widget displays trending topics and doppelgänger concepts</string>
+    <string name="settings_title">Settings</string>
+    <string name="home">Home</string>
+    <string name="widget_update_interval">Update Interval</string>
+</resources>

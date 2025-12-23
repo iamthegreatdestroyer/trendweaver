@@ -1,0 +1,176 @@
+name: Model Cache Management
+
+on:
+    schedule:
+        # Check model integrity weekly (Sunday at 2 AM UTC)
+        - cron: "0 2 * * 0"
+    workflow_dispatch:
+        inputs:
+            action:
+                description: "Cache action"
+                required: true
+                default: "verify"
+                type: choice
+                options:
+                    - verify
+                    - refresh
+                    - cleanup
+
+env:
+    CACHE_DIR: ~/.trendweaver/models
+    LOG_DIR: ~/.trendweaver/logs
+
+jobs:
+    verify-models:
+        runs-on: ubuntu-latest
+
+        if: github.event_name == 'schedule' || github.event.inputs.action == 'verify'
+
+        steps:
+            - name: Checkout code
+              uses: actions/checkout@v4
+
+            - name: Setup Python
+              uses: actions/setup-python@v4
+              with:
+                  python-version: "3.12"
+                  cache: "pip"
+
+            - name: Create cache directories
+              shell: bash
+              run: |
+                  mkdir -p "${{ env.CACHE_DIR }}/sentence-transformers"
+                  mkdir -p "${{ env.LOG_DIR }}"
+
+            - name: Restore model cache
+              id: cache
+              uses: actions/cache@v3
+              with:
+                  path: ~/.trendweaver/models/
+                  key: trendweaver-models-ubuntu-latest
+                  restore-keys: trendweaver-models-
+
+            - name: Install dependencies
+              run: |
+                  python -m pip install --upgrade pip
+                  pip install -r requirements.txt
+
+            - name: Verify model integrity
+              shell: bash
+              run: |
+                  echo "Model cache status:"
+                  echo "  Hit: ${{ steps.cache.outputs.cache-hit }}"
+                  echo "  Dir: ${{ env.CACHE_DIR }}"
+
+                  python scripts/verify_models.py --json
+
+            - name: Upload verification report
+              if: always()
+              uses: actions/upload-artifact@v3
+              with:
+                  name: model-verification-report
+                  path: ~/.trendweaver/logs/verify_results.json
+                  retention-days: 90
+
+            - name: Comment PR with results
+              if: github.event_name == 'pull_request'
+              uses: actions/github-script@v7
+              with:
+                  script: |
+                      const fs = require('fs');
+                      const results = JSON.parse(fs.readFileSync(
+                        process.env.HOME + '/.trendweaver/logs/verify_results.json',
+                        'utf8'
+                      ));
+
+                      const comment = `
+                      ## Model Verification Report
+
+                      **Overall Status:** ${results.overall_status}
+
+                      ### Models
+                      ${Object.entries(results.models).map(([name, status]) => {
+                        const icon = status.status === 'OK' ? '✓' : '✗';
+                        return `- ${icon} **${name}**: ${status.status}`;
+                      }).join('\n')}
+
+                      **Cache Directory:** ${results.cache_dir}
+                      `;
+
+                      github.rest.issues.createComment({
+                        issue_number: context.issue.number,
+                        owner: context.repo.owner,
+                        repo: context.repo.repo,
+                        body: comment
+                      });
+
+    refresh-cache:
+        runs-on: ${{ matrix.os }}
+
+        if: github.event_name == 'workflow_dispatch' && github.event.inputs.action == 'refresh'
+
+        strategy:
+            matrix:
+                os: [ubuntu-latest, windows-latest, macos-latest]
+
+        name: Refresh cache on ${{ matrix.os }}
+
+        steps:
+            - name: Checkout code
+              uses: actions/checkout@v4
+
+            - name: Setup Python
+              uses: actions/setup-python@v4
+              with:
+                  python-version: "3.12"
+                  cache: "pip"
+
+            - name: Create cache directories
+              shell: bash
+              run: |
+                  mkdir -p "${{ env.CACHE_DIR }}/sentence-transformers"
+                  mkdir -p "${{ env.LOG_DIR }}"
+
+            - name: Install dependencies
+              run: |
+                  python -m pip install --upgrade pip
+                  pip install -r requirements.txt
+
+            - name: Force refresh models
+              shell: bash
+              run: |
+                  echo "Force refreshing models on ${{ matrix.os }}..."
+                  python scripts/download_models.py --force --verbose
+
+            - name: Verify downloaded models
+              shell: bash
+              run: python scripts/verify_models.py --json
+
+            - name: Upload results
+              if: always()
+              uses: actions/upload-artifact@v3
+              with:
+                  name: refresh-results-${{ matrix.os }}
+                  path: ~/.trendweaver/logs/
+
+    report-summary:
+        runs-on: ubuntu-latest
+        if: always()
+        needs: [verify-models]
+
+        steps:
+            - name: Download all reports
+              uses: actions/download-artifact@v3
+
+            - name: Generate summary
+              shell: bash
+              run: |
+                  echo "## Model Cache Management Summary" >> $GITHUB_STEP_SUMMARY
+                  echo "" >> $GITHUB_STEP_SUMMARY
+                  echo "**Report Generated:** $(date -u +'%Y-%m-%d %H:%M:%S UTC')" >> $GITHUB_STEP_SUMMARY
+                  echo "" >> $GITHUB_STEP_SUMMARY
+
+                  if [ -f "model-verification-report/verify_results.json" ]; then
+                    echo "### Verification Status" >> $GITHUB_STEP_SUMMARY
+                    cat model-verification-report/verify_results.json >> $GITHUB_STEP_SUMMARY
+                  fi
