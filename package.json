@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "Generative App Factory with Predictive Intelligence",
   "main": "dist/main/index.js",
-  "author": "TrendWeaver",
+  "author": "Stephen Bilodeau <sgbilod@gmail.com>",
   "license": "UNLICENSED",
   "private": true,
   "scripts": {
